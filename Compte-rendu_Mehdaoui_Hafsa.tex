@@ -1,0 +1,546 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{float}
+
+\geometry{margin=2.2cm}
+\graphicspath{{figures/}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue!40!black,
+  pdftitle={Compte-rendu Mini-Project Réseaux --- Hafsa Mehdaoui},
+  pdfauthor={Hafsa Mehdaoui}
+}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  backgroundcolor=\color{gray!8}
+}
+
+\captionsetup{font=small, skip=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist[itemize]{leftmargin=1.3em, itemsep=0.15em}
+
+\title{\textbf{Compte-rendu --- Mini-Project Réseaux}\\[0.35em]
+\large Routage IP et commutation Ethernet\\
+\small Cisco Packet Tracer}
+\author{Hafsa MEHDAOUI}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Dans le cadre de ce projet, nous avons étudié le routage IP et la commutation
+Ethernet à l'aide du logiciel Cisco Packet Tracer.
+
+L'objectif principal est de comprendre le fonctionnement des réseaux locaux et
+distants, ainsi que l'utilisation des protocoles de routage et de commutation
+tels que le routage statique, le protocole RIP et le Spanning Tree Protocol (STP).
+
+\section{TP5 --- Routage IP}
+
+\subsection{Topologie du réseau}
+
+La topologie du réseau est composée de quatre ordinateurs, trois routeurs et
+deux hubs.
+
+Les hubs sont utilisés pour relier les ordinateurs aux routeurs, tandis que les
+routeurs assurent l'interconnexion entre les différents réseaux.
+Cette architecture permet de mettre en œuvre un routage entre plusieurs
+réseaux locaux distincts.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_p01_01.png}
+\caption{Topologie TP5 --- routage IP.}
+\end{figure}
+
+\subsection{Plan d'adressage IP}
+
+Chaque réseau local possède un plan d'adressage IP distinct.
+Les adresses IP ont été attribuées manuellement aux ordinateurs afin d'assurer
+une communication correcte avec les routeurs.
+Chaque PC utilise l'interface du routeur comme passerelle par défaut pour
+permettre la communication avec les réseaux distants.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{fig_p02_02.png}
+\caption{Exemple de configuration IP d'un poste (passerelle par défaut).}
+\end{figure}
+
+\subsection{Configuration des interfaces des routeurs}
+
+Les interfaces des routeurs ont été configurées avec des adresses IP
+appartenant aux réseaux correspondants.
+Chaque interface a été activée afin d'assurer la communication entre les
+différents segments du réseau.
+Cette configuration permet aux routeurs d'acheminer les paquets entre les
+réseaux locaux connectés.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_p02_05.png}
+\caption{Configuration d'interface --- Routeur~1.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{fig_p03_06.png}
+\caption{Configuration d'interface --- Routeur~2.}
+\end{figure}
+
+À ce stade, les tests de connectivité entre réseaux distants échouent, car
+aucun mécanisme de routage n'est encore configuré.
+Les routeurs ne possèdent que des informations sur leurs réseaux directement
+connectés.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{fig_p03_07.png}
+\caption{Échec de ping entre réseaux distants (avant routage).}
+\end{figure}
+
+\subsection{Mise en place du routage statique}
+
+Le routage statique a été configuré manuellement sur chaque routeur afin de
+permettre la communication entre les différents réseaux.
+Chaque routeur a été configuré avec des routes indiquant le prochain saut à
+utiliser pour atteindre les réseaux distants.
+Cette méthode de routage nécessite une configuration explicite mais permet
+un contrôle précis du chemin suivi par les paquets.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{fig_p04_08.png}
+\caption{Configuration des routes statiques.}
+\end{figure}
+
+Après la configuration du routage statique, les tests de connectivité montrent
+que tous les ordinateurs peuvent communiquer entre eux.
+Les paquets sont correctement acheminés à travers les routeurs grâce aux
+routes statiques configurées.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{fig_p04_09.png}
+\caption{Validation de la connectivité après routage statique.}
+\end{figure}
+
+\subsection{Suppression du routage statique}
+
+Avant la mise en place du routage dynamique, les routes statiques ont été
+supprimées sur l'ensemble des routeurs.
+Cette étape est nécessaire afin d'éviter tout conflit entre le routage
+statique et le protocole de routage dynamique RIP.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_p05_10.png}
+\caption{Suppression des routes statiques.}
+\end{figure}
+
+\subsection{Mise en œuvre du routage dynamique RIP}
+
+Le protocole de routage dynamique RIP version~2 a été activé sur l'ensemble
+des routeurs.
+RIP permet aux routeurs d'échanger automatiquement les informations de
+routage et de construire dynamiquement les tables de routage.
+Les réseaux sont annoncés à l'aide de la commande \texttt{network}, et
+l'option \texttt{no auto-summary} permet d'éviter le résumé automatique des
+routes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_p05_11.png}
+\caption{Activation de RIP v2 sur un routeur.}
+\end{figure}
+
+En mode simulation, les paquets RIP échangés entre les routeurs ont été
+observés.
+Ces messages permettent aux routeurs de partager périodiquement leurs
+informations de routage et d'actualiser leurs tables.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_p06_12.png}
+\caption{Échange de messages RIP en mode simulation.}
+\end{figure}
+
+Les tests de connectivité confirment le bon fonctionnement du routage
+dynamique.
+Le protocole RIP permet une gestion automatique des routes et facilite
+l'évolution du réseau par rapport au routage statique.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{fig_p06_13.png}
+\caption{Validation de la connectivité avec RIP.}
+\end{figure}
+
+\section{TP6 --- Commutation Ethernet}
+
+\subsection{Spanning Tree Protocol (STP) --- Exercice~1}
+
+L'objectif de ce TP est d'étudier le fonctionnement du protocole Spanning Tree
+(STP), utilisé pour éviter les boucles dans les réseaux commutés.
+STP permet de désactiver automatiquement certains liens redondants tout en
+maintenant la connectivité du réseau.
+
+\paragraph{Topologie STP.}
+La topologie mise en place comporte deux commutateurs reliés par des chemins
+redondants à l'aide de hubs.
+Cette configuration crée volontairement une boucle Ethernet afin d'observer
+l'action du protocole Spanning Tree.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{fig_p07_14.png}
+\caption{Topologie STP --- exercice~1.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_p08_15.png}
+\caption{État des ports STP (exercice~1).}
+\end{figure}
+
+Par défaut, le protocole STP élit automatiquement un commutateur comme racine
+(\emph{root bridge} Switch1), généralement celui ayant l'identifiant le plus
+faible.
+Afin d'éviter une boucle, un port est placé en état bloqué, empêchant ainsi
+la circulation infinie des trames.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_p09_16.png}
+\caption{Élection du root bridge et port bloqué.}
+\end{figure}
+
+En modifiant la priorité STP d'un commutateur, il est possible d'influencer
+l'élection du root bridge.
+Après la modification de la priorité, le protocole STP recalcule la topologie
+et sélectionne un nouveau chemin optimal.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_p10_17.png}
+\caption{Modification de la priorité STP.}
+\end{figure}
+
+\paragraph{Observation d'une trame BPDU.}
+En mode simulation, l'analyse d'une trame BPDU reçue par le commutateur
+Switch1 montre que les BPDU sont diffusées toutes les 2~secondes,
+conformément au champ Hello Time.
+Le champ Root Identifier indique que le commutateur Switch0 est la racine du
+réseau.
+Ces trames permettent aux commutateurs de maintenir une topologie sans
+boucle et d'assurer la stabilité du réseau.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_p10_18.png}
+\caption{Analyse d'une trame BPDU (Hello Time, Root Identifier).}
+\end{figure}
+
+\subsection{Spanning Tree Protocol (STP) --- Exercice~2}
+
+La topologie réalisée est composée de plusieurs commutateurs interconnectés
+de manière redondante, ainsi que de hubs reliant des ordinateurs.
+Cette redondance crée volontairement des boucles Ethernet, permettant
+d'observer le fonctionnement du protocole Spanning Tree.
+Dès la mise en place du réseau, certains liens sont automatiquement bloqués,
+ce qui indique l'activation du protocole STP.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_p12_20.png}
+\caption{Topologie STP --- exercice~2.}
+\end{figure}
+
+\paragraph{Élection du commutateur racine.}
+Par défaut, le protocole STP élit automatiquement un commutateur racine.
+Afin de contrôler cette élection, la priorité STP du commutateur Switch1 a
+été modifiée manuellement.
+Après cette configuration, le protocole STP a recalculé l'arbre couvrant et
+le commutateur Switch1 est devenu le root bridge du réseau.
+Les autres commutateurs ont ajusté leurs rôles de ports afin d'éliminer les
+boucles Ethernet.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{fig_p14_22.png}
+\caption{Switch1 élu root bridge après modification de priorité.}
+\end{figure}
+
+\paragraph{Observation des trames BPDU.}
+En mode simulation, les échanges de trames BPDU entre les différents
+commutateurs ont été observés.
+Le panneau de simulation montre que les trames de type STP sont échangées
+périodiquement entre les équipements du réseau.
+L'intervalle d'émission de ces trames est d'environ deux secondes,
+conformément au paramètre «~Hello Time~» du protocole Spanning Tree.
+Ces trames contiennent des informations telles que l'identifiant du
+commutateur racine et permettent aux commutateurs de maintenir une topologie
+sans boucle et de s'adapter automatiquement aux changements du réseau.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_p15_23.png}
+\caption{Échanges BPDU en mode simulation (exercice~2).}
+\end{figure}
+
+\paragraph{Coupure d'un lien et recalcul du spanning tree.}
+Afin d'étudier la résilience du réseau, un lien entre un commutateur et un
+hub a été volontairement coupé.
+Suite à cette coupure, le protocole Spanning Tree a automatiquement recalculé
+un nouvel arbre couvrant.
+Un port précédemment bloqué est alors passé à l'état actif, permettant de
+maintenir la connectivité entre les différents réseaux locaux.
+Cette expérience montre que le protocole STP assure la continuité du service
+même en cas de panne d'un lien.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{fig_p16_25.png}
+\caption{Recalcul STP après coupure d'un lien.}
+\end{figure}
+
+\section{Synthèse --- Configuration d'une architecture Internet complète}
+
+\subsection{Présentation de l'architecture}
+
+Cette partie du projet a pour objectif de réaliser une synthèse des notions
+de routage et de commutation étudiées précédemment.
+L'architecture mise en place représente un modèle simplifié d'Internet,
+composé de plusieurs réseaux locaux interconnectés par des routeurs.
+Le rôle de cette configuration est similaire à celui d'un Fournisseur
+d'Accès Internet, dont l'objectif est d'assurer la communication entre tous
+les utilisateurs connectés au réseau.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_p17_26.png}
+\caption{Architecture de synthèse (modèle simplifié d'Internet).}
+\end{figure}
+
+L'architecture mise en place est composée de plusieurs réseaux locaux
+interconnectés par des routeurs.
+Chaque réseau local est constitué d'un commutateur reliant plusieurs postes
+utilisateurs.
+Les routeurs assurent l'interconnexion entre ces réseaux et permettent la
+communication entre des utilisateurs appartenant à des réseaux différents.
+
+\subsection{Validation des communications locales}
+
+Des tests de connectivité ont été réalisés entre les postes appartenant au
+même réseau local à l'aide de la commande \texttt{ping}.
+Les résultats montrent que les PC d'un même commutateur peuvent communiquer
+correctement, ce qui valide la configuration de l'adressage IP local.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{fig_p18_27.png}
+\caption{Ping local réussi.}
+\end{figure}
+
+\subsection{Mise en place du routage statique (communications distantes)}
+
+Après la validation des réseaux locaux, nous avons mis en place les
+communications entre réseaux distants.
+À ce stade, les routeurs ne connaissent que leurs réseaux directement
+connectés, ce qui empêche la communication entre deux réseaux différents.
+Le routage statique a donc été configuré manuellement sur les routeurs.
+Le principe est d'ajouter une route vers chaque réseau distant en indiquant
+le prochain saut (\emph{next-hop}) à utiliser.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{fig_p19_29.png}
+\caption{Configuration de routes statiques (synthèse).}
+\end{figure}
+
+\paragraph{Difficultés rencontrées.}
+Cette partie du projet m'a pris beaucoup de temps.
+Au début, j'ai utilisé des routeurs Cisco~1941 disposant de deux interfaces
+IP, ce qui provoquait des problèmes de retour des paquets entre certains
+réseaux.
+Après plusieurs phases de réflexion, de recherche et de tests sur les
+chemins de routage, j'ai identifié que le problème venait du chemin de
+retour.
+Pour corriger cela, j'ai modifié l'architecture en utilisant des routeurs
+Cisco~2911, disposant de trois interfaces IP, afin de mettre en place des
+chemins de retour alternatifs.
+Cette modification a permis d'assurer un routage correct et le bon
+fonctionnement des communications entre tous les réseaux.
+La nouvelle topologie du réseau est présentée dans la capture suivante.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_p20_30.png}
+\caption{Nouvelle topologie avec routeurs Cisco~2911.}
+\end{figure}
+
+\subsection{Mise en œuvre du routage dynamique RIP}
+
+Après la mise en place et la validation du routage statique, celui-ci a été
+supprimé afin de mettre en œuvre un routage dynamique.
+Le protocole RIP version~2 a été choisi pour permettre l'échange automatique
+des informations de routage entre les routeurs.
+
+Sur chaque routeur, le protocole RIP a été activé et configuré pour annoncer
+à la fois les réseaux locaux et les liaisons inter-routeurs.
+L'option \texttt{no auto-summary} a été utilisée afin d'éviter le résumé
+automatique des routes et de garantir une annonce correcte des sous-réseaux.
+
+Exemple de configuration appliquée sur les routeurs :
+
+\begin{lstlisting}
+router rip
+version 2
+no auto-summary
+network 10.0.0.0
+network 192.168.1.0
+network 192.168.4.0
+network 192.168.5.0
+network 192.168.7.0
+network 192.168.8.0
+\end{lstlisting}
+
+Après l'activation de RIP, les tables de routage ont été mises à jour
+automatiquement.
+La présence de routes identifiées par la lettre \texttt{R} dans la table de
+routage confirme le bon fonctionnement du protocole.
+Des tests de connectivité ont ensuite été réalisés entre des postes
+appartenant à des réseaux distants à l'aide de la commande \texttt{ping}.
+Les résultats montrent que l'ensemble des réseaux locaux peut désormais
+communiquer correctement, ce qui valide la mise en œuvre du routage
+dynamique RIP.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{fig_p22_31.png}
+\caption{Table de routage avec routes RIP (\texttt{R}).}
+\end{figure}
+
+\subsection{Amélioration du routage avec OSPF}
+
+Le protocole RIP présente certaines limites, notamment l'utilisation du
+nombre de sauts comme métrique et une lenteur de convergence en cas de
+panne.
+Afin d'améliorer les performances et la robustesse de l'architecture, le
+protocole de routage OSPF a été mis en œuvre.
+
+OSPF a été activé sur l'ensemble des routeurs.
+Ce protocole permet une construction plus rapide des tables de routage et
+utilise une métrique basée sur le coût des liens, prenant en compte la bande
+passante.
+
+Exemple de configuration OSPF utilisée :
+
+\begin{lstlisting}
+router ospf 1
+network 10.0.0.0 0.255.255.255 area 0
+network 192.168.0.0 0.0.255.255 area 0
+\end{lstlisting}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{fig_p23_32.png}
+\caption{Configuration OSPF sur un routeur.}
+\end{figure}
+
+Afin de comparer OSPF avec RIP, la bande passante de certains liens entre
+routeurs a été modifiée.
+Les observations montrent qu'OSPF privilégie les liens offrant une meilleure
+bande passante, même si le nombre de sauts est plus élevé.
+Des tests de connectivité ainsi que des simulations de panne ont été
+réalisés.
+OSPF s'est montré plus rapide et plus robuste que RIP lors du recalcul des
+chemins, ce qui confirme sa pertinence pour des architectures de plus grande
+taille.
+
+\paragraph{Conclusion OSPF.}
+OSPF offre de meilleures performances et une meilleure résilience que RIP.
+Il constitue une solution plus adaptée pour des architectures réseau
+complexes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{fig_p25_34.png}
+\caption{Observations OSPF (métrique / bande passante).}
+\end{figure}
+
+\subsection{Ajout de services et fonctionnalités réseau}
+
+Afin de rendre l'architecture plus dynamique et ergonomique, des services
+réseaux supplémentaires ont été intégrés.
+
+Un service DHCP a été mis en place afin d'attribuer automatiquement les
+adresses IP aux postes utilisateurs.
+Cette solution simplifie la gestion du réseau et facilite l'ajout de
+nouveaux équipements.
+
+Un service DNS a également été intégré afin de permettre la résolution de
+noms.
+Les utilisateurs peuvent ainsi accéder aux machines du réseau à l'aide de
+noms plutôt que d'adresses IP.
+
+Ces ajouts rendent l'architecture plus complète, plus flexible et plus
+proche d'un réseau réel.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{fig_p27_37.png}
+\caption{Service DHCP.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{fig_p28_38.png}
+\caption{Configuration / validation DHCP.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{fig_p28_39.png}
+\caption{Service DNS.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{fig_p29_42.png}
+\caption{Validation DNS.}
+\end{figure}
+
+\section*{Conclusion générale}
+
+Ce mini-projet a permis de mettre en pratique le routage statique, le
+routage dynamique (RIP puis OSPF) et la commutation Ethernet avec STP, puis
+de les intégrer dans une architecture de synthèse proche d'un FAI, enrichie
+par DHCP et DNS.
+
+\vspace{1.5em}
+\noindent\textbf{Fait par :} MEHDAOUI Hafsa
+
+\end{document}
